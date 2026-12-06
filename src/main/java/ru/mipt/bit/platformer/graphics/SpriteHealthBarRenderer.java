@@ -8,6 +8,9 @@ import ru.mipt.bit.platformer.entities.Tank;
 
 import java.util.Objects;
 
+/**
+ * Infrastructure. Реализация {@link HealthBarRenderer} средствами графики LibGDX.
+ */
 public class SpriteHealthBarRenderer implements HealthBarRenderer {
 
     private static final float BAR_WIDTH = 80f;

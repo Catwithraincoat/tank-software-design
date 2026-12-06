@@ -9,6 +9,11 @@ import ru.mipt.bit.platformer.strategy.TankControlStrategy;
 import java.util.*;
 import java.util.function.Supplier;
 
+/**
+ * Совмещает Domain и Application. Правила занятости клеток и столкновений относятся к Domain,
+ * а инициализация уровня, сбор и исполнение команд относятся к Application.
+ * О составе сущностей сообщает через выходной порт {@link LevelListener}.
+ */
 public class LogicalLevel {
     private final int width;
     private final int height;

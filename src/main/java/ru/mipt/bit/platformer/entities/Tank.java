@@ -8,6 +8,10 @@ import ru.mipt.bit.platformer.strategy.TankControlStrategy;
 
 import java.util.Objects;
 
+/**
+ * Domain. Сущность танка управляет здоровьем, перемещением и возможностью выстрела.
+ * Выбор команды делегирует порту {@link TankControlStrategy}.
+ */
 public class Tank implements GameEntity {
     public static final int DEFAULT_HEALTH = 100;
     public static final int DEFAULT_DAMAGE = 50;
@@ -24,6 +28,7 @@ public class Tank implements GameEntity {
     private float progress = 1f;
     private float shotCooldown;
     private int health;
+    private TankState state = TankState.LIGHT;
 
     public Tank(LogicalLevel level, GridPoint2 position,
                 TankControlStrategy strategy, int health, int bulletDamage) {
@@ -65,7 +70,7 @@ public class Tank implements GameEntity {
     }
 
     public boolean shoot() {
-        if (!level.contains(this) || isMoving() || shotCooldown > 0f) {
+        if (!level.contains(this) || isMoving() || shotCooldown > 0f || !state.canShoot()) {
             return false;
         }
         shotCooldown = SHOT_INTERVAL;
@@ -83,6 +88,8 @@ public class Tank implements GameEntity {
         health = Math.max(0, health - damage);
         if (health == 0) {
             level.remove(this);
+        } else {
+            state = TankState.fromHealth(health, maxHealth);
         }
     }
 
@@ -97,7 +104,7 @@ public class Tank implements GameEntity {
             shotCooldown = 0f;
         }
         if (isMoving()) {
-            progress = Math.min(1f, progress + tick / MOVEMENT_DURATION);
+            progress = Math.min(1f, progress + state.movementProgress(tick));
             if (1f - progress < 0.000001f) {
                 progress = 1f;
             }

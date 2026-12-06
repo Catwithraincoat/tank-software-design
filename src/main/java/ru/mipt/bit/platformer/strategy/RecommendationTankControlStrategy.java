@@ -8,7 +8,9 @@ import ru.mipt.bit.platformer.level.LogicalLevel;
 
 import java.util.Objects;
 
-/** Adapter: converts the recommendation engine's vocabulary to commands. */
+/**
+ * Application. Адаптер порта {@link TankControlStrategy} переводит ответ {@link RecommendationEngine} в команду танка.
+ */
 public class RecommendationTankControlStrategy implements TankControlStrategy {
     private final RecommendationEngine engine;
     private final LogicalLevel level;

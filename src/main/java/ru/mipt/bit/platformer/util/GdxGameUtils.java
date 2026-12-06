@@ -17,6 +17,9 @@ import java.util.NoSuchElementException;
 
 import static com.badlogic.gdx.math.MathUtils.clamp;
 
+/**
+ * Infrastructure. Вспомогательные операции графического адаптера с картами и геометрией LibGDX.
+ */
 public final class GdxGameUtils {
 
     private GdxGameUtils() {

@@ -11,6 +11,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Infrastructure. Адаптер {@link LevelProvider} читает текстовый ресурс из classpath и преобразует символы карты в {@link LevelData}.
+ */
 public class FileLevelProvider implements LevelProvider {
 
     private final String fileName;

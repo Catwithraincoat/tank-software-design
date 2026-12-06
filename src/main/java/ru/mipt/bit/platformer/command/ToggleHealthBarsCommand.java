@@ -4,6 +4,10 @@ import ru.mipt.bit.platformer.graphics.HealthBarVisibility;
 
 import java.util.Objects;
 
+/**
+ * Application. Переключает видимость индикаторов через графический класс {@link HealthBarVisibility}.
+ * Выходной порт переключения видимости позволил бы передать реализацию графическому адаптеру.
+ */
 public class ToggleHealthBarsCommand implements GameCommand {
 
     private final HealthBarVisibility visibility;

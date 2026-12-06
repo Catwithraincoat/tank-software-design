@@ -6,6 +6,9 @@ import com.badlogic.gdx.math.GridPoint2;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Application. Данные начальной расстановки, которые поставщик передаёт сценарию инициализации уровня.
+ */
 public class LevelData {
 
     private final GridPoint2 playerPosition;

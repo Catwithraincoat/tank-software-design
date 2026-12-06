@@ -9,6 +9,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * Infrastructure. Адаптер {@link LevelProvider} генерирует начальную расстановку в памяти.
+ */
 public class RandomLevelProvider implements LevelProvider {
 
     private static final int TREE_COUNT = 12;

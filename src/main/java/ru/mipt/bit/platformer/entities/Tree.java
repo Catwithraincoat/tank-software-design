@@ -2,6 +2,9 @@ package ru.mipt.bit.platformer.entities;
 
 import com.badlogic.gdx.math.GridPoint2;
 
+/**
+ * Domain. Неподвижное препятствие, занимающее клетку игрового поля.
+ */
 public class Tree implements GameEntity {
     private final GridPoint2 position;
 

@@ -1,5 +1,8 @@
 package ru.mipt.bit.platformer.entities;
 
+/**
+ * Domain. Направление на поле и соответствующее смещение по клеткам.
+ */
 public enum Orientation {
 
     UP(0, 1, 90f),

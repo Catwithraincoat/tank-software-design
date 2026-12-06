@@ -5,6 +5,9 @@ import ru.mipt.bit.platformer.level.LogicalLevel;
 
 import java.util.Objects;
 
+/**
+ * Domain. Снаряд хранит направление, владельца и урон и отслеживает продвижение до следующей клетки.
+ */
 public class Bullet implements GameEntity {
     public static final float CELL_DURATION = 0.1f;
     private final GridPoint2 position;

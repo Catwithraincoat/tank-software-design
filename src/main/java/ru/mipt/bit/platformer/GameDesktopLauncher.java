@@ -3,6 +3,9 @@ package ru.mipt.bit.platformer;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 
+/**
+ * Infrastructure. Точка входа настольной версии, подключающая {@link Game} к оконному окружению LibGDX.
+ */
 public class GameDesktopLauncher {
 
     public static void main(String[] args) {

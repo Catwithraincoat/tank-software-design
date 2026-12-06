@@ -10,7 +10,10 @@ import ru.mipt.bit.platformer.entities.*;
 
 import static ru.mipt.bit.platformer.util.GdxGameUtils.*;
 
-/** Owns shared textures; individual views only reference them. */
+/**
+ * Infrastructure. Реализация {@link EntityViewFactory} для спрайтов LibGDX.
+ * Фабрика владеет текстурами, которые совместно используют созданные представления.
+ */
 public class SpriteViewFactory implements EntityViewFactory {
     private final GameField field;
     private final HealthBarVisibility healthBarVisibility;

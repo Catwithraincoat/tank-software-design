@@ -3,7 +3,10 @@ package ru.mipt.bit.platformer.entities;
 import com.badlogic.gdx.math.GridPoint2;
 import com.badlogic.gdx.math.Rectangle;
 
-/** Geometry and rendering only; occupancy belongs to LogicalLevel. */
+/**
+ * Infrastructure. Внутренний контракт графического адаптера для отрисовки поля и размещения объектов.
+ * Занятость клеток учитывает логический уровень.
+ */
 public interface GameField {
     void render();
     int getWidth();

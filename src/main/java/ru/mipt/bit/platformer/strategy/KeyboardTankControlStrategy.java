@@ -10,6 +10,9 @@ import ru.mipt.bit.platformer.input.InputController;
 
 import java.util.Objects;
 
+/**
+ * Application. Реализация {@link TankControlStrategy} преобразует действия из порта {@link InputController} в команды танка.
+ */
 public class KeyboardTankControlStrategy
         implements TankControlStrategy {
 

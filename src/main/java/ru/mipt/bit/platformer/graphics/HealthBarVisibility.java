@@ -1,5 +1,8 @@
 package ru.mipt.bit.platformer.graphics;
 
+/**
+ * Infrastructure. Хранит общий для графических представлений признак видимости индикаторов здоровья.
+ */
 public class HealthBarVisibility {
 
     private boolean visible;

@@ -3,6 +3,9 @@ package ru.mipt.bit.platformer.ai;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * Infrastructure. Локальный адаптер порта {@link RecommendationEngine}, вычисляющий рекомендацию в памяти.
+ */
 public class SimpleRecommendationEngine implements RecommendationEngine {
     private final Random random;
 

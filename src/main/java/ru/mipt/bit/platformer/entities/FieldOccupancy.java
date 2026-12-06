@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * Keeps the non-graphical state of occupied field cells.
+ * Domain. Хранит занятые клетки и резервирует место для движущихся танков.
  */
 public class FieldOccupancy {
 

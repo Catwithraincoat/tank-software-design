@@ -13,6 +13,9 @@ import static com.badlogic.gdx.Input.Keys.S;
 import static com.badlogic.gdx.Input.Keys.UP;
 import static com.badlogic.gdx.Input.Keys.W;
 
+/**
+ * Infrastructure. Адаптер {@link InputController} переводит состояние клавиш LibGDX в действия игрока.
+ */
 public class KeyboardInputController implements InputController {
 
     @Override

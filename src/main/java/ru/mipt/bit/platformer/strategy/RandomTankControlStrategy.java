@@ -9,6 +9,9 @@ import ru.mipt.bit.platformer.entities.Tank;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * Application. Реализация {@link TankControlStrategy} выбирает действие танка случайным образом.
+ */
 public class RandomTankControlStrategy
         implements TankControlStrategy {
 

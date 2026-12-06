@@ -9,7 +9,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Observer of the logical level; never creates or removes logical objects. */
+/**
+ * Infrastructure. Графический адаптер выходного порта {@link LevelListener}.
+ * По событиям логического уровня создаёт и удаляет представления сущностей.
+ */
 public class GraphicalLevel implements LevelListener {
     private final LogicalLevel level;
     private final EntityViewFactory factory;

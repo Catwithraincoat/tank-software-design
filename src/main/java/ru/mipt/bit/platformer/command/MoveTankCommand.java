@@ -5,6 +5,9 @@ import ru.mipt.bit.platformer.entities.Tank;
 
 import java.util.Objects;
 
+/**
+ * Application. Запрашивает перемещение танка в выбранном направлении. Возможность движения проверяет танк.
+ */
 public class MoveTankCommand implements TankCommand {
 
     private final Tank tank;

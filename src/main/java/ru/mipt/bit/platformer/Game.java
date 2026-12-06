@@ -24,6 +24,11 @@ import java.util.Random;
 
 import static com.badlogic.gdx.graphics.GL20.GL_COLOR_BUFFER_BIT;
 
+/**
+ * Infrastructure. Входной адаптер LibGDX и точка сборки зависимостей игры.
+ * Метод {@link #render()} сам собирает и исполняет команды и продвигает время.
+ * Эти шаги можно объединить за входным портом игрового такта слоя Application.
+ */
 public class Game implements ApplicationListener {
     private Batch batch;
     private GameField field;

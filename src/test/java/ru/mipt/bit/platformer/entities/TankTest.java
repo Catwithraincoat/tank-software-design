@@ -4,6 +4,7 @@ import com.badlogic.gdx.math.GridPoint2;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import ru.mipt.bit.platformer.command.*;
 import ru.mipt.bit.platformer.level.LogicalLevel;
 
@@ -13,6 +14,22 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TankTest {
+    @ParameterizedTest
+    @CsvSource({"141, 1, true", "140, 2, true", "30, 2, true", "29, 3, false"})
+    void damageChangesRemainingTravelTimeAndShooting(int health, int multiplier, boolean canShoot) {
+        LogicalLevel level = new LogicalLevel(2, 1);
+        Tank tank = level.addTank(new GridPoint2(), t -> NoOpTankCommand.INSTANCE, 200, 1);
+        assertTrue(tank.tryMove(Orientation.RIGHT));
+        level.live(Tank.MOVEMENT_DURATION / 2);
+        tank.takeDamage(200 - health);
+        float quarterTileTime = Tank.MOVEMENT_DURATION * multiplier / 4;
+        level.live(quarterTileTime);
+        assertEquals(.75f, tank.getMovementProgress(), .0001f);
+        level.live(quarterTileTime);
+        assertFalse(tank.isMoving());
+        assertEquals(canShoot, tank.shoot());
+    }
+
     @Test
     void shouldCopyPositionAndRegisterTank() {
         LogicalLevel level = new LogicalLevel(3, 3);

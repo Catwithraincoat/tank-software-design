@@ -14,6 +14,9 @@ import static ru.mipt.bit.platformer.util.GdxGameUtils.createSingleLayerMapRende
 import static ru.mipt.bit.platformer.util.GdxGameUtils.getSingleLayer;
 import static ru.mipt.bit.platformer.util.GdxGameUtils.moveRectangleAtTileCenter;
 
+/**
+ * Infrastructure. Графический адаптер {@link GameField} загружает карту LibGDX и переводит координаты клеток в экранную геометрию.
+ */
 public class Field implements GameField {
 
     private final TiledMap map;

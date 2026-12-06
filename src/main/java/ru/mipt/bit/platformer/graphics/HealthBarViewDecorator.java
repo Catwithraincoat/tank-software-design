@@ -5,7 +5,9 @@ import ru.mipt.bit.platformer.entities.Tank;
 
 import java.util.Objects;
 
-/** Adds an optional health bar without changing the tank sprite view. */
+/**
+ * Infrastructure. Декоратор {@link EntityView} добавляет к представлению танка отключаемый индикатор здоровья.
+ */
 public class HealthBarViewDecorator implements EntityView {
 
     private final EntityView delegate;

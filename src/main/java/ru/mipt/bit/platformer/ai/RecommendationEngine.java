@@ -1,6 +1,9 @@
 package ru.mipt.bit.platformer.ai;
 
-/** A recommendation API independent of game entities and command classes. */
+/**
+ * Application. Выходной порт стратегии управления для запроса рекомендации.
+ * Контракт использует словарь подсистемы рекомендаций и не зависит от сущностей и команд игры.
+ */
 public interface RecommendationEngine {
     Recommendation recommend(boolean targetAhead);
 }
