@@ -14,13 +14,14 @@ import ru.mipt.bit.platformer.graphics.HealthBarVisibility;
 import ru.mipt.bit.platformer.graphics.SpriteViewFactory;
 import ru.mipt.bit.platformer.input.KeyboardInputController;
 import ru.mipt.bit.platformer.level.LogicalLevel;
-import ru.mipt.bit.platformer.level.RandomLevelProvider;
+import ru.mipt.bit.platformer.level.LevelProvider;
 import ru.mipt.bit.platformer.strategy.KeyboardTankControlStrategy;
 import ru.mipt.bit.platformer.strategy.RecommendationTankControlStrategy;
 
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.Objects;
 
 import static com.badlogic.gdx.graphics.GL20.GL_COLOR_BUFFER_BIT;
 
@@ -30,12 +31,17 @@ import static com.badlogic.gdx.graphics.GL20.GL_COLOR_BUFFER_BIT;
  * Эти шаги можно объединить за входным портом игрового такта слоя Application.
  */
 public class Game implements ApplicationListener {
+    private final LevelProvider levelProvider;
     private Batch batch;
     private GameField field;
     private LogicalLevel level;
     private GraphicalLevel graphics;
     private KeyboardInputController inputController;
     private HealthBarVisibility healthBarVisibility;
+
+    public Game(LevelProvider levelProvider) {
+        this.levelProvider = Objects.requireNonNull(levelProvider);
+    }
 
     @Override
     public void create() {
@@ -51,7 +57,7 @@ public class Game implements ApplicationListener {
                 new SpriteViewFactory(field, healthBarVisibility)
         );
         level.initialize(
-                new RandomLevelProvider().createLevel(field.getWidth(), field.getHeight()),
+                levelProvider.createLevel(field.getWidth(), field.getHeight()),
                 new KeyboardTankControlStrategy(inputController),
                 () -> new RecommendationTankControlStrategy(
                         new SimpleRecommendationEngine(new Random()), level));

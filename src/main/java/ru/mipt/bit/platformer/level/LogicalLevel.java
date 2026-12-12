@@ -10,14 +10,14 @@ import java.util.*;
 import java.util.function.Supplier;
 
 /**
- * Совмещает Domain и Application. Правила занятости клеток и столкновений относятся к Domain,
- * а инициализация уровня, сбор и исполнение команд относятся к Application.
+ * Организует инициализацию уровня, сбор и исполнение команд, делегирует столкновения {@link BulletCollisions}.
  * О составе сущностей сообщает через выходной порт {@link LevelListener}.
  */
 public class LogicalLevel {
     private final int width;
     private final int height;
     private final FieldOccupancy occupancy;
+    private final BulletCollisions collisions = new BulletCollisions(this);
     private final Set<GameEntity> entities = new LinkedHashSet<>();
     private final Set<LevelListener> listeners = new LinkedHashSet<>();
 
@@ -91,8 +91,17 @@ public class LogicalLevel {
         Bullet bullet = new Bullet(position, tank.getOrientation(), tank, damage);
         register(bullet);
         // Adjacent tanks, trees, bullets and the edge are checked at birth.
-        resolveCollision(bullet);
+        collisions.resolveCollision(bullet);
         return bullet;
+    }
+
+    void applyHit(Bullet bullet, GameEntity target) {
+        remove(bullet);
+        if (target instanceof Tank tank) {
+            tank.takeDamage(bullet.getDamage());
+        } else if (target instanceof Bullet) {
+            remove(target);
+        }
     }
 
     private void register(GameEntity entity) {
@@ -140,98 +149,17 @@ public class LogicalLevel {
     /** Phase 3: only advance logical time; never poll input or draw. */
     public void live(float tick) {
         requireValidTick(tick);
-        // A moving tank occupies both cells, including before its arrival.
-        resolveAllCollisions();
-        advanceBullets();
+        collisions.update();
         float remaining = tick;
         while (remaining > 0f) {
-            // Stop at each bullet arrival. A large frame must not finish a
-            // tank's whole movement before checking an earlier bullet hit.
-            float step = remaining;
-            for (Bullet bullet : bullets()) {
-                step = Math.min(step, bullet.timeToNextCell());
-            }
+            float step = collisions.nextStep(remaining);
             for (GameEntity entity : getEntities()) {
                 if (contains(entity)) {
                     entity.live(step);
                 }
             }
-            resolveAllCollisions();
-            advanceBullets();
+            collisions.update();
             remaining = Math.max(0f, remaining - step);
-        }
-    }
-
-    private List<Bullet> bullets() {
-        return entities.stream().filter(Bullet.class::isInstance)
-                .map(Bullet.class::cast).toList();
-    }
-
-    private void resolveAllCollisions() {
-        for (Bullet bullet : bullets()) {
-            resolveCollision(bullet);
-        }
-    }
-
-    private boolean resolveCollision(Bullet bullet) {
-        if (!contains(bullet)) {
-            return true;
-        }
-        if (isOutside(bullet.getPosition())) {
-            remove(bullet);
-            return true;
-        }
-        for (GameEntity other : getEntities()) {
-            if (other == bullet || other == bullet.getOwner()) {
-                continue;
-            }
-            boolean collision = other instanceof Tank tank
-                    ? tank.occupies(bullet.getPosition())
-                    : other.getPosition().equals(bullet.getPosition());
-            if (collision) {
-                remove(bullet);
-                if (other instanceof Tank tank) {
-                    tank.takeDamage(bullet.getDamage());
-                } else if (other instanceof Bullet) {
-                    remove(other);
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private void advanceBullets() {
-        // All bullets advance together per cell. Check both same-cell hits
-        // and opposite bullets exchanging cells; large ticks cannot tunnel.
-        while (bullets().stream().anyMatch(Bullet::isStepDue)) {
-            List<Bullet> active = bullets();
-            Map<Bullet, GridPoint2> targets = new LinkedHashMap<>();
-            for (Bullet bullet : active) {
-                targets.put(bullet, bullet.isStepDue()
-                        ? bullet.getNextPosition() : bullet.getPosition());
-            }
-            Set<Bullet> collided = new HashSet<>();
-            for (int i = 0; i < active.size(); i++) {
-                Bullet first = active.get(i);
-                for (int j = i + 1; j < active.size(); j++) {
-                    Bullet second = active.get(j);
-                    boolean sameCell = targets.get(first).equals(targets.get(second));
-                    boolean crossing = targets.get(first).equals(second.getPosition())
-                            && targets.get(second).equals(first.getPosition());
-                    if (sameCell || crossing) {
-                        collided.add(first);
-                        collided.add(second);
-                    }
-                }
-            }
-            collided.forEach(this::remove);
-            for (Bullet bullet : active) {
-                if (contains(bullet) && bullet.isStepDue()) {
-                    bullet.advance();
-                }
-            }
-            resolveAllCollisions();
         }
     }
 
