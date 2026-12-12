@@ -7,6 +7,9 @@ import com.badlogic.gdx.math.Rectangle;
 
 import static ru.mipt.bit.platformer.util.GdxGameUtils.moveRectangleAtTileCenter;
 
+/**
+ * Infrastructure. Интерполирует экранное положение объекта между центрами клеток карты LibGDX.
+ */
 public class TileMovement {
 
     private final TiledMapTileLayer tileLayer;
